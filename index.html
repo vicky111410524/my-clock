@@ -2,41 +2,67 @@
 <html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
-  <title>目前日期與時間</title>
+  <title>數位時鐘</title>
   <style>
     body {
-      font-family: Arial, sans-serif;
-      text-align: center;
-      margin-top: 50px;
-      background-color: #f0f8ff;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #fff;
     }
-    #clock {
-      font-size: 2em;
-      color: #333;
+    .clock-container {
+      text-align: center;
+      background: rgba(0,0,0,0.3);
+      padding: 30px 50px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+    .date {
+      font-size: 1.5em;
+      margin-bottom: 10px;
+    }
+    .time {
+      font-size: 3.5em;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+    }
+    .weekday {
+      font-size: 1.2em;
+      margin-top: 10px;
+      opacity: 0.9;
     }
   </style>
 </head>
 <body>
-  <h1>現在的日期與時間</h1>
-  <div id="clock"></div>
+  <div class="clock-container">
+    <div class="date" id="date"></div>
+    <div class="time" id="time"></div>
+    <div class="weekday" id="weekday"></div>
+  </div>
 
   <script>
     function updateClock() {
       const now = new Date();
-      const options = { 
-        year: 'numeric', 
-        month: 'long', 
-        day: 'numeric', 
-        hour: '2-digit', 
-        minute: '2-digit', 
-        second: '2-digit' 
-      };
-      document.getElementById('clock').textContent = 
-        now.toLocaleDateString('zh-TW', options);
+      const dateOptions = { year: 'numeric', month: 'long', day: 'numeric' };
+      const weekdayOptions = { weekday: 'long' };
+
+      document.getElementById('date').textContent = 
+        now.toLocaleDateString('zh-TW', dateOptions);
+
+      document.getElementById('time').textContent = 
+        now.toLocaleTimeString('zh-TW', { hour12: false });
+
+      document.getElementById('weekday').textContent = 
+        now.toLocaleDateString('zh-TW', weekdayOptions);
     }
 
     setInterval(updateClock, 1000);
-    updateClock(); // 立即顯示一次
+    updateClock();
   </script>
 </body>
 </html>
